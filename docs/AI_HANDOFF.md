@@ -1,12 +1,12 @@
 # AI_HANDOFF — novo site da Comunidade Divina Providência
 
-> Leia primeiro. Atualizado em 28/11/2026. Fila de tarefas: `docs/FILA_DE_TAREFAS.md`. Migração de domínio e independência do site antigo: `docs/MIGRACAO_DOMINIO.md`. Pesquisa da fase 1: `docs/analise-divina-providencia/`.
+> Leia primeiro. Atualizado em 29/11/2026. Fila de tarefas: `docs/FILA_DE_TAREFAS.md`. Migração de domínio e independência do site antigo: `docs/MIGRACAO_DOMINIO.md`. Pesquisa da fase 1: `docs/analise-divina-providencia/`.
 
 ## 1. Estado atual
 - **O site é independente do WordPress/WooCommerce antigo.** Teste com o domínio antigo bloqueado (`scripts/test-independencia.mjs`): 111 páginas × desktop e celular, 0 requisições ao site antigo, 0 problemas. Build de produção, TypeScript e ESLint limpos.
 - **Tarefas concluídas em 28/11/2026:** (4) independência completa do site antigo; (5) todas as galerias públicas, inclusive as 16 antes restritas. Não há tarefa na fila.
 - **Nada publicado em produção, DNS intocado, site antigo no ar.** Hospedagem escolhida: **servidor com disco (VPS)**. Arquivos e passo a passo prontos em `deploy/` e `docs/DEPLOY.md`; uma instalação do zero (clone do GitHub + acervo em `.tar`) passou no teste de independência. Contratar o servidor, deploy e troca de domínio dependem do usuário.
-- A `main` tem os PRs #1 e #2. Branch atual: **`feat/deploy-vps`** (PR #3), com: revisão dos arquivos de deploy; página Comunidade conforme o Estatuto Canônico; nova foto do hero (Cerco de Jericó 2022 ao pôr do sol); fotos nos acampamentos Mirim, Juvenil e FAC; ajustes da home (carisma, cartões, miniaturas nítidas). Não mexer direto na `main`.
+- A `main` tem os PRs #1 e #2. Branch atual: **`feat/deploy-vps`** (PR #3), com: revisão dos arquivos de deploy; página Comunidade conforme o Estatuto Canônico; nova foto do hero (a comunidade reunida no Cerco de Jericó 2022, escolhida pelo usuário em 29/11/2026); fotos nos acampamentos Mirim, Juvenil e FAC; ajustes da home (carisma, cartões, miniaturas nítidas). Não mexer direto na `main`.
 - **Estatuto Canônico** (PDF digitalizado enviado pelo usuário em 28/11/2026; não está no repositório): fonte oficial para fundação (jan/1998), associação (jan/2008), natureza jurídica, membros e organização. Ver `docs/FILA_DE_TAREFAS.md` §7 para as divergências ainda abertas (carisma, "2005" na home, endereço da sede).
 
 ## 2. Como retomar
