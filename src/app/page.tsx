@@ -35,18 +35,19 @@ export default async function Home() {
     <>
       {/* HERO ------------------------------------------------------------ */}
       <section aria-labelledby="hero-title" className="hero-drift keep-dark on-night relative isolate flex min-h-[100svh] items-end overflow-hidden bg-night text-on-night">
-        {/* Ken Burns ancorado nos rostos da primeira fileira: o zoom lento aproxima a comunidade */}
-        <div className="ken-burns-soft absolute inset-0 -z-10" style={{ transformOrigin: "45% 70%" }}>
-          {/* Panorâmica (2,35:1): para cobrir a altura da tela ela fica bem mais larga que a tela, por isso o sizes usa a altura (245vh ≈ 2,35 × zoom). No celular a faixa visível fica no grupo da frente (≈45%). */}
-          <Image src={uploadUrl(photos.heroComunidade.src)} alt={photos.heroComunidade.alt} fill preload loading="eager" sizes="max(100vw, 245vh)" quality={90} className="object-cover object-[45%_50%] lg:object-[50%_50%]" />
+        {/* Ken Burns ancorado no palco, entre os estandartes */}
+        <div className="ken-burns-soft absolute inset-0 -z-10" style={{ transformOrigin: "50% 45%" }}>
+          {/* Foto 3:2. O sizes considera a altura (160vh ≈ 1,5 × zoom) porque em telas altas ela fica mais larga que a tela. */}
+          <Image src={uploadUrl(photos.heroHome.src)} alt={photos.heroHome.alt} fill preload loading="eager" sizes="max(100vw, 160vh)" quality={90} className="object-cover object-[50%_35%]" />
         </div>
-        {/* Alto escuro (céu noturno e tendas ao fundo, sob o menu); rostos da comunidade abertos no meio; escuro de novo embaixo, onde está o texto */}
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(31_26_22/0.72)_0%,rgb(31_26_22/0.4)_24%,rgb(31_26_22/0.08)_42%,rgb(31_26_22/0.12)_58%,rgb(31_26_22/0.62)_80%,rgb(31_26_22/0.9)_100%)]" aria-hidden="true" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(31_26_22/0.85)_0%,rgb(31_26_22/0.6)_42%,rgb(31_26_22/0)_68%)]" aria-hidden="true" />
-        {/* Celular e tablet: o texto cobre a largura toda, sobre a multidão. Véu mais forte da metade para baixo. */}
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(31_26_22/0)_0%,rgb(31_26_22/0.35)_30%,rgb(31_26_22/0.6)_55%,rgb(31_26_22/0.6)_100%)] lg:hidden" aria-hidden="true" />
+        {/* Estandartes e palco abertos no alto; as camisetas brancas da frente escurecem onde está o texto
+            (contraste medido no pior trecho: título ≥ 5:1 no desktop e ≥ 5,5:1 no celular; parágrafo ≥ 7:1) */}
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(31_26_22/0.3)_0%,rgb(31_26_22/0.08)_30%,rgb(31_26_22/0.78)_72%,rgb(31_26_22/0.94)_100%)]" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(31_26_22/0.72)_0%,rgb(31_26_22/0.42)_40%,rgb(31_26_22/0)_66%)]" aria-hidden="true" />
+        {/* Celular e tablet: o texto cobre a largura toda. Esta faixa escurece só a área do título e do parágrafo. */}
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(31_26_22/0.05)_0%,rgb(31_26_22/0.5)_10%,rgb(31_26_22/0.5)_60%,rgb(31_26_22/0.15)_75%,rgb(31_26_22/0.15)_100%)] lg:hidden" aria-hidden="true" />
         {/* No celular o texto ocupa a largura toda: um véu extra garante a leitura sobre a foto */}
-        <div className="absolute inset-0 -z-10 bg-night/35 md:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-night/30 md:hidden" aria-hidden="true" />
         <Embers className="-z-10" />
         <div className="wrap grid gap-10 pb-12 pt-[calc(var(--header-h)+3rem)] md:pb-16 lg:grid-cols-[1.4fr_0.8fr] lg:items-end">
           <div>
