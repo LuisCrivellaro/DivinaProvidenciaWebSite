@@ -357,9 +357,10 @@
     animation-range: 0 100vh;
   }
 }
+/* Ampliação mínima: a foto do hero é panorâmica (1228 px de altura) e cada % de zoom custa nitidez */
 @keyframes hero-drift {
-  from { transform: scale(1.06) translateY(0); }
-  to { transform: scale(1.06) translateY(4%); }
+  from { transform: scale(1.025) translateY(0); }
+  to { transform: scale(1.025) translateY(1.2%); }
 }
 
 /* Carisma: palavras ganham tinta conforme a frase passa pela tela (scroll-driven, sem JS).
@@ -425,6 +426,12 @@
 
 /* Foto do hero respira devagar (Ken Burns) — no invólucro, para não brigar com o parallax da <img> */
 .ken-burns { animation: ken-burns 24s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+/* Versão do hero da home: o mesmo respiro, com zoom bem menor para não amolecer a foto */
+.ken-burns-soft { animation: ken-burns-soft 24s ease-in-out infinite alternate; }
+@keyframes ken-burns-soft {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.045) translate3d(-0.8%, -0.5%, 0); }
+}
 @keyframes ken-burns {
   from { transform: scale(1) translate3d(0, 0, 0); }
   to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
@@ -793,7 +800,7 @@
 .lb-rail { scrollbar-width: thin; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ken-burns, .embers, .float, .btn-pulse, .btn-pulse::after, .live-dot::after, .scroll-cue .mouse::after,
+  .ken-burns, .ken-burns-soft, .embers, .float, .btn-pulse, .btn-pulse::after, .live-dot::after, .scroll-cue .mouse::after,
   .gold-surface, .bg-night, .marquee-sep, .carisma-band::before, .scroll-progress { animation: none !important; }
   .embers { display: none; }
   .marquee-track { animation: none !important; flex-wrap: wrap; width: auto; }

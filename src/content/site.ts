@@ -96,8 +96,9 @@ export const timeline = [
 /** Fotos oficiais escolhidas a dedo (adultos; nenhuma criança em destaque). Caminho do acervo migrado (src/lib/media.ts). */
 export const photos = {
   // Hero da home (29/11/2026, escolha do usuário entre 4 finalistas): a comunidade reunida no Cerco de Jericó 2022.
-  // Panorâmica de 1920 × 819 px. "hero" continua na página do Acampamento Sênior.
-  heroComunidade: { src: "2022/08/cerco-jerico-da-comunidade-divina-providencia-392.jpg", alt: "Centenas de membros e participantes da Comunidade Divina Providência, sorrindo e de braços erguidos, reunidos à noite no Cerco de Jericó 2022" },
+  // O original (WordPress) tem só 1920 × 819 px. "-hd" é uma versão mestre de 2880 px feita a partir do JPEG original
+  // (Lanczos + nitidez leve, WebP q92), sem a recompressão em q80 do acervo. "hero" continua no Acampamento Sênior.
+  heroComunidade: { src: "2022/08/cerco-jerico-da-comunidade-divina-providencia-392-hd.jpg", alt: "Centenas de membros e participantes da Comunidade Divina Providência, sorrindo e de braços erguidos, reunidos à noite no Cerco de Jericó 2022" },
   hero: { src: "2026/07/DLS0930.jpg", alt: "Participantes do 25º Acampamento Sênior, de camisetas brancas com o rosto de Cristo, diante do palco iluminado e dos estandartes" },
   missaCompromisso: { src: "2024/10/DLS5605.jpg", alt: "O bispo celebra a Missa do Compromisso no altar da sede, com o logotipo da Divina Providência ao fundo" },
   missaBispo: { src: "2024/10/DLS5565.jpg", alt: "Celebrante no altar durante a Missa do Compromisso de 2024" },

@@ -36,9 +36,9 @@ export default async function Home() {
       {/* HERO ------------------------------------------------------------ */}
       <section aria-labelledby="hero-title" className="hero-drift keep-dark on-night relative isolate flex min-h-[100svh] items-end overflow-hidden bg-night text-on-night">
         {/* Ken Burns ancorado nos rostos da primeira fileira: o zoom lento aproxima a comunidade */}
-        <div className="ken-burns absolute inset-0 -z-10" style={{ transformOrigin: "45% 70%" }}>
-          {/* Panorâmica: em qualquer tela até ~2,3:1 a altura aparece inteira. No celular a faixa visível fica no grupo da frente (≈45%). */}
-          <Image src={uploadUrl(photos.heroComunidade.src)} alt={photos.heroComunidade.alt} fill preload loading="eager" sizes="100vw" quality={90} className="object-cover object-[45%_50%] lg:object-[50%_50%]" />
+        <div className="ken-burns-soft absolute inset-0 -z-10" style={{ transformOrigin: "45% 70%" }}>
+          {/* Panorâmica (2,35:1): para cobrir a altura da tela ela fica bem mais larga que a tela, por isso o sizes usa a altura (245vh ≈ 2,35 × zoom). No celular a faixa visível fica no grupo da frente (≈45%). */}
+          <Image src={uploadUrl(photos.heroComunidade.src)} alt={photos.heroComunidade.alt} fill preload loading="eager" sizes="max(100vw, 245vh)" quality={90} className="object-cover object-[45%_50%] lg:object-[50%_50%]" />
         </div>
         {/* Alto escuro (céu noturno e tendas ao fundo, sob o menu); rostos da comunidade abertos no meio; escuro de novo embaixo, onde está o texto */}
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(31_26_22/0.72)_0%,rgb(31_26_22/0.4)_24%,rgb(31_26_22/0.08)_42%,rgb(31_26_22/0.12)_58%,rgb(31_26_22/0.62)_80%,rgb(31_26_22/0.9)_100%)]" aria-hidden="true" />
