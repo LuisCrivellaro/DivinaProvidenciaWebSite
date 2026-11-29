@@ -23,7 +23,7 @@ O conteúdo textual das páginas antigas "Comunidade" e "Contato" era mínimo (a
 | **Todas as fotos** (`/wp-content/uploads/…`) via `next/image` | `site.ts`, `galleries.ts`, `ui.tsx`, `GalleryViewer`, `GalleryCardClient`, `PhotoStrip`, `next.config.ts` | 7.107 imagens migradas para `public/media/AAAA/MM/*.webp` (máx. 1920 px) por `scripts/migrate-media.mjs`; tudo passa por `mediaUrl()` em `src/lib/media.ts`. `remotePatterns` do domínio antigo removido. |
 | Loja ao vivo (Store API do WooCommerce) | `lib/woocommerce.ts`, `/loja` | Conteúdo local em `content/inscricoes.ts` (mesmos nomes, valores, pré-requisitos e campos dos produtos). `woocommerce.ts` removido. |
 | Botões de inscrição → `/produto/…` | `events.ts`, `programs.ts`, home, agenda | `/inscricoes/{slug}`: ficha com nome, celular e CPF (validação de dígitos), consentimento LGPD, envio pelo WhatsApp da Secretaria de Evangelização. |
-| Login (`wp-login.php`), Minha conta, carrinho, senha | `/login`, `LoginForm`, `SocialLogin`, `site.ts` | `/minhas-inscricoes`: confirmar, pagar, corrigir ou cancelar uma inscrição falando com a secretaria. Componentes de login removidos. `/login`, `/minha-conta/*`, `/wp-login.php` redirecionam para lá. |
+| Login (`wp-login.php`), Minha conta, carrinho, senha | `/login`, `LoginForm`, `SocialLogin`, `site.ts` | `/minhas-inscricoes`: confirmar, pagar, corrigir ou cancelar uma inscrição falando com a secretaria. `/minha-conta/*` e `/wp-login.php` redirecionam para lá. **`/login` foi restaurado em 29/11/2026 a pedido do usuário** e ainda envia as credenciais ao WordPress: antes de virar o domínio, trocar por login próprio ou retirar. |
 | Galerias restritas → "Abrir no site oficial" | `galeria/[slug]` | Por decisão do usuário (28/11/2026) todas as galerias são públicas. Se alguma voltar a ser restrita (`restricted: true`), a página oferece "Pedir as fotos" à secretaria — nunca o site antigo. |
 | Imagem de compartilhamento (Open Graph) | `layout.tsx` | `src/app/opengraph-image.jpg` (1200×630) gerada da foto do hero. |
 | Logo no JSON-LD (`/wp-content/uploads/…`) | `layout.tsx` | `/brand/logo-horizontal.png` |
@@ -82,7 +82,7 @@ Fonte: `src/lib/redirects.ts`. O Next.js primeiro remove a barra final (`/contat
 | `/festajunina/` | `/agenda#grandes-eventos` |
 | `/produtos/`, `/carrinho/`, `/finalizar-compra/*`, `/categoria-produto/*` | `/loja` |
 | `/produto/{slug}/` | `/inscricoes/{slug}` |
-| `/minha-conta/*`, `/login`, `/wp-login.php` | `/minhas-inscricoes` |
+| `/minha-conta/*`, `/wp-login.php` | `/minhas-inscricoes` |
 | `/author/*`, `/feed` | `/` |
 | `/wp-content/uploads/AAAA/MM/arquivo.jpg` (png, gif…) | `/media/AAAA/MM/arquivo.webp` |
 

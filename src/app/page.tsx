@@ -105,7 +105,8 @@ export default async function Home() {
         <div className="wrap grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="relative">
             <div data-reveal="image">
-              <Photo photo="missaCompromisso" sizes="(min-width: 1024px) 40vw, 100vw" className="arch aspect-[4/5]" imgClassName="object-[78%_45%]" />
+              {/* Foto 3:2 recortada em arco 4:5: para cobrir a altura ela fica 1,875× mais larga que o arco, e o sizes precisa contar isso */}
+              <Photo photo="missaCompromisso" sizes="(min-width: 1024px) min(72vw, 1000px), 190vw" quality={90} className="arch aspect-[4/5]" imgClassName="object-[78%_45%]" />
             </div>
             <Image
               src="/brand/logo-simbolo.png"

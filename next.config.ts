@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [60, 75, 85, 90], // 90: só a foto do hero
+    qualities: [60, 75, 85, 90], // 90: fotos com versão mestre "-hd" (hero e Quem somos)
     // Miniaturas do YouTube (canal oficial) e, se configurado, o storage próprio das fotos.
     remotePatterns: [new URL("https://i.ytimg.com/vi/**"), ...mediaHost],
     minimumCacheTTL: 60 * 60 * 24 * 30,

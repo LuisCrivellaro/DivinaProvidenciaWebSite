@@ -82,6 +82,33 @@ export function formatPhone(digits: string) {
   return digits;
 }
 
+/**
+ * Login da tela /login (restaurado a pedido do usuário em 29/11/2026). O formulário envia usuário e senha
+ * direto ao wp-login.php do WordPress antigo, que autentica e abre "Minha conta" — este site não guarda nada.
+ * ATENÇÃO: só funciona enquanto o WordPress estiver no ar em adivinaprovidencia.com.br. Quando o domínio
+ * passar para o site novo, esse endereço deixa de existir e o login precisa de um sistema de contas próprio.
+ */
+const WORDPRESS_SITE = "https://adivinaprovidencia.com.br";
+export const wpAccount = {
+  account: `${WORDPRESS_SITE}/minha-conta/`,
+  login: `${WORDPRESS_SITE}/wp-login.php`,
+  lostPassword: `${WORDPRESS_SITE}/minha-conta/lost-password/`,
+};
+
+/**
+ * Entrar com Google/Facebook. Depende do plugin gratuito Nextend Social Login no WordPress,
+ * que AINDA NÃO está instalado (verificado em 27/11/2026). Enquanto `enabled` for false, os botões
+ * aparecem desativados com "em breve" — nunca simulam um login.
+ */
+export const socialLogin = {
+  enabled: false,
+  providers: [
+    { id: "google", label: "Google" },
+    { id: "facebook", label: "Facebook" },
+  ],
+  href: (provider: string) => `${WORDPRESS_SITE}/wp-login.php?loginSocial=${provider}&redirect=${encodeURIComponent(wpAccount.account)}`,
+} as const;
+
 /** Linha do tempo — somente marcos com fonte (ver docs/CONTENT_SOURCES.md). */
 export const timeline = [
   // 1998, 2008 e 2020: Estatuto Canônico (art. 1º e data de aprovação, 23/09/2020).
@@ -100,10 +127,15 @@ export const photos = {
   // sem a recompressão q80 do acervo. "hero" (mesma foto, versão do acervo) continua na página do Acampamento Sênior.
   heroHome: { src: "2026/07/DLS0930-hd.jpg", alt: "Participantes do 25º Acampamento Sênior, de camisetas brancas com o rosto de Cristo, diante do palco iluminado e dos estandartes" },
   hero: { src: "2026/07/DLS0930.jpg", alt: "Participantes do 25º Acampamento Sênior, de camisetas brancas com o rosto de Cristo, diante do palco iluminado e dos estandartes" },
-  missaCompromisso: { src: "2024/10/DLS5605.jpg", alt: "O bispo celebra a Missa do Compromisso no altar da sede, com o logotipo da Divina Providência ao fundo" },
+  // "-hd": mestre de 2160 px a partir do JPEG original de 1080 × 720 (Lanczos + nitidez leve, WebP q90), sem a recompressão q80 do acervo.
+  missaCompromisso: { src: "2024/10/DLS5605-hd.jpg", alt: "O bispo celebra a Missa do Compromisso no altar da sede, com o logotipo da Divina Providência ao fundo" },
   missaBispo: { src: "2024/10/DLS5565.jpg", alt: "Celebrante no altar durante a Missa do Compromisso de 2024" },
   cercoAltar: { src: "2024/08/cerco-jerico-divina-providencia-7dia-23.jpg", alt: "Missa no último dia do Cerco de Jericó 2024, com incenso e ministros ao redor do altar" },
+  // Cerco de Jericó em /vida-de-oracao (29/11/2026, pedido do usuário: a essência do evento). Queda das Muralhas, 7º dia de 2024. Mestre "-hd" de 1440 px a partir do JPEG original de 720 × 1080.
+  cercoMuralhas: { src: "2024/08/cerco-jerico-divina-providencia-7dia-86-hd.jpg", alt: "Queda das Muralhas no último dia do Cerco de Jericó 2024: com marretas, servos derrubam o muro de pedras no palco, entre fumaça e luzes, diante das flores" },
   cercoPalco: { src: "2025/08/DLS0522.jpg", alt: "Pregação no palco do Cerco de Jericó 2025 diante de uma multidão" },
+  // Adoração Perpétua em /vida-de-oracao (29/11/2026, pedido do usuário: o Santíssimo exposto). Mestre "-hd" de 1620 px a partir do JPEG original de 1080 × 1623.
+  santissimoExposto: { src: "2026/09/DLS5331-hd.jpg", alt: "O Santíssimo Sacramento exposto no ostensório sobre o altar da capela, com o sacerdote ajoelhado e os fiéis em adoração" },
   capela: { src: "2026/09/DLS5211.jpg", alt: "Capela iluminada à noite, com a cruz no alto, na missa de um ano da Adoração Perpétua" },
   homensDeFe: { src: "2026/04/Retiro-Homens-de-Fe-47.jpg", alt: "Homem em oração com as mãos erguidas durante o I Retiro Homens de Fé" },
   homensDeFeAbraco: { src: "2026/04/Retiro-Homens-de-Fe-5.jpg", alt: "Dois participantes se abraçam sorrindo durante o I Retiro Homens de Fé" },
