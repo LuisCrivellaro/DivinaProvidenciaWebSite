@@ -68,10 +68,16 @@ export default function Page() {
               <Link href={`/agenda#${b.slug}`} className="link-draw mt-4 inline-flex min-h-11 items-center font-medium text-gold-deep">Ver na agenda</Link>
             </li>
           ))}
-          <li className="rounded-[var(--radius-lg)] bg-night p-6 text-on-night lg:col-span-2 on-night">
+          <li className="min-w-0 rounded-[var(--radius-lg)] bg-night p-6 text-on-night lg:col-span-2 on-night">
             <h3 className="font-display text-[1.5rem] leading-tight">Fale com a secretaria</h3>
             <p className="mt-2 text-on-night-soft">Para saber como ajudar a casa, fale com a Secretaria da Casa Terapêutica.</p>
-            <p className="mt-4 font-medium tabular">{formatPhone(t.whatsapp!)}{t.email ? ` · ${t.email}` : ""}</p>
+            {/* Telefone e e-mail em linhas próprias; o e-mail pode quebrar depois do @ para não empurrar o cartão para fora da tela */}
+            <p className="mt-4 font-medium tabular">{formatPhone(t.whatsapp!)}</p>
+            {t.email && (
+              <p className="mt-1 font-medium [overflow-wrap:anywhere]">
+                {t.email.split("@")[0]}@<wbr />{t.email.split("@")[1]}
+              </p>
+            )}
           </li>
         </ul>
         <Note className="mt-10">

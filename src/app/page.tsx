@@ -444,7 +444,7 @@ export default async function Home() {
               <Link href="/loja" className="group lift flex h-full flex-col rounded-[var(--radius-lg)] bg-night p-6 text-on-night">
                 <ArrowRight size={26} className="text-gold-night" aria-hidden="true" />
                 <h3 className="mt-6 font-display text-[1.5rem] leading-tight">Inscrições</h3>
-                <p className="mt-2 text-on-night-soft">Retiros e produtos com pagamento online.</p>
+                <p className="mt-2 text-on-night-soft">Retiros e encontros: preencha a ficha e envie pelo WhatsApp.</p>
               </Link>
             </li>
           </ul>

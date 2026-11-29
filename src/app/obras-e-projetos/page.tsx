@@ -51,14 +51,14 @@ export default function Page() {
         </Lede>
         <ul className="mt-12 grid gap-6 md:grid-cols-2" data-reveal-stagger="">
           {bigEvents.filter((b) => b.slug === "festa-das-nacoes" || b.slug === "divina-brasa").map((b, i) => (
-            <li key={b.slug} className="grid overflow-hidden rounded-[var(--radius-xl)] border border-ink/10">
+            <li key={b.slug} className="flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-ink/10">
               <Photo photo={b.photo} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[16/10]" />
-              <div className="p-7 md:p-9">
+              <div className="flex flex-1 flex-col p-7 md:p-9">
                 <h3 className="font-display text-[2rem] leading-none">{b.name}</h3>
                 {b.text.map((t, k) => (
                   <p key={k} className="mt-4 text-ink-soft">{t}</p>
                 ))}
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
                   <ButtonLink href={`/agenda#${b.slug}`} variant={i === 0 ? "primary" : "ghost"}>Próxima edição</ButtonLink>
                   {b.link && <ButtonLink href={b.link.href} variant="ghost" icon={false}>{b.link.label}</ButtonLink>}
                 </div>

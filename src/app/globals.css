@@ -181,7 +181,8 @@
   justify-content: center;
   gap: 0.75rem;
   min-height: 48px;
-  padding: 0.35rem 0.4rem 0.35rem 1.35rem;
+  /* 0.25rem em cima e embaixo: ícone de 38 px + 8 px + borda = 48 px, a mesma altura dos botões sem ícone (lado a lado ficam alinhados) */
+  padding: 0.25rem 0.4rem 0.25rem 1.35rem;
   border-radius: 999px;
   background: var(--btn-bg);
   color: var(--btn-fg);
@@ -231,11 +232,15 @@
 .btn-ghost {
   --btn-bg: transparent;
   --btn-fg: var(--color-ink);
-  --btn-bg-hover: color-mix(in oklab, var(--color-gold) 14%, transparent);
+  /* No hover ganha o dourado principal (mesma folha de ouro do botão cheio), com texto carvão */
+  --btn-bg-hover: linear-gradient(180deg, #f2cb6c 0%, var(--color-gold) 100%);
   --btn-shadow: none;
   border-color: color-mix(in oklab, var(--color-ink) 26%, transparent);
 }
-.btn-ghost:hover { border-color: var(--color-gold-deep); box-shadow: none; }
+.btn-ghost:hover {
+  border-color: var(--color-gold);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.45) inset, 0 10px 24px -14px rgb(170 105 15 / 0.75);
+}
 .btn-light {
   --btn-bg: var(--color-paper);
   --btn-fg: var(--color-ink);
