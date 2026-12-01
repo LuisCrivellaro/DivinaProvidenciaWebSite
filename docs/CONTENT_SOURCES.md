@@ -5,9 +5,10 @@
 | Conteúdo no site | Onde está no código | Fonte | Status |
 |---|---|---|---|
 | Nome, lema "Sua família, nossa missão!" | `content/site.ts` | Site oficial (meta), Instagram | Confirmado |
-| Carisma ("…na vida das pessoas.") | `site.carisma` | Homepage do site oficial | Confirmado; o Facebook usa redação mais longa → **validar texto do Estatuto** |
+| Carisma ("Ser Sinal da Infinita Bondade e da Infinita Misericórdia na vida das pessoas.") | `site.carisma` | Redação oficial informada pela comunidade (01/12/2026) | Confirmado |
 | Comunidade de Aliança, Estatuto Canônico aprovado por Dom Juventino Kestering (2020), revisões pelo bispo e pela CNBB, membros vivem com famílias e profissões | `app/comunidade`, home | A Tribuna MT, 25/09/2020 | Fonte única de imprensa |
-| Início em 2005; associação em fev/2007; missão (evangelizar famílias por acampamentos, grupos, retiros; restaurar vidas pela CT); grupos semanais na sede; formação de adolescentes pelo FAC e Juvenil | `timeline`, comunidade, grupos | Diocese de Rondonópolis-Guiratinga (página publicada 23/07/2024) | Institucional |
+| Nossa história (1998–2024): reuniões nas casas e na Capela N. Sra. Aparecida (Vila Birigui), Irmã Zélia e Iepê (2003), origem do nome e do sítio, 1º Acampamento Sênior (2005), formação da comunidade e Associação (2008), Comunidade Terapêutica (2010–2012), Divina Saúde (2013), Ler é Crescer (2014–2015), carisma (04/08/2018), chácara, Estatuto Canônico e Leilão Virtual (2020), comissão do Centro da Saúde (15/02/2022), 1º Divina Jovem (19–20/04/2024), significado do nome e do logotipo | `content/historia.ts`, `app/comunidade/nossa-historia`, `timeline` | Documentos internos da comunidade recebidos em 01/12/2026: "História Comunidade Divina Providência" (PDF, principal) e "Roteiro Vídeo Divina Providência" (DOCX, complementar). **Não publicados no site** | Confirmado pelos documentos; divergências abaixo |
+| Início em 2005 (Diocese); missão (evangelizar famílias por acampamentos, grupos, retiros; restaurar vidas pela CT); grupos semanais na sede; formação de adolescentes pelo FAC e Juvenil | `timeline`, comunidade, grupos | Diocese de Rondonópolis-Guiratinga (página publicada 23/07/2024) | Institucional |
 | Comunidade Terapêutica: homens 18+, dependência de álcool e drogas, atividades socioeducativas/culturais/esportivas, grupos pós-tratamento | `app/casa-terapeutica` | ALMT, Projeto de Resolução 166/2015 | Dados de 2015 (rotulados) |
 | CT: 30 vagas masculinas | idem | A Tribuna MT, 2020 | Dados de 2020 (rotulado) |
 | CT construída com doações (inclusive terreno) e eventos; inaugurada "há três anos e meio" em nov/2015 (≈2012); citação "Apesar do sucesso dos acampamentos, sentíamos que Deus nos cobrava mais coisas." | home, CT, timeline | A Tribuna MT, 29/11/2015 | "≈2012" é **dedução**; o texto diz "por volta de 2012" |
@@ -29,6 +30,25 @@
 | Vídeos | `content/videos.ts` | Feed RSS do canal oficial (26/11/2026) | Confirmado |
 | Fotos (17 escolhidas a dedo + 58 galerias) | `photos` em `site.ts`, `content/galleries.json` | Acervo do WordPress oficial (servidas do próprio domínio) | **Autorização de uso e autoria a confirmar** |
 | Produtos/preços da loja | gerado em tempo real | Store API pública do WooCommerce | Ao vivo (cache de 1 h) |
+
+## Nossa história — pontos para validação institucional (01/12/2026)
+Onde os dois documentos divergem, o site usa só o que é comum aos dois ou não depende do detalhe:
+| Ponto | História (PDF) | Roteiro (DOCX) | No site |
+|---|---|---|---|
+| 1º Acampamento Sênior | Setembro de 2005 | Fevereiro de 2005 | "Em 2005" |
+| Fatos de 2008 | Curso com Tuffi e Associação em janeiro | Curso e Associação em setembro; idealização da CT em janeiro; 1ª Festa das Nações em junho; 1º Bazar em novembro | "Em 2008" para todos |
+| Primeiro sítio | Comprado por João Paulo Lopes de uma tia, abaixo do valor; parte cedida à comunidade | "Recebeu como doação um sítio em Pedra Preta", entre set/2003 e fev/2005 (o próprio roteiro pede para conferir a data) | Narrativa do PDF, sem data e sem o município |
+| Carisma | "…da Infinita Misericórdia de Deus na vida e na história dos homens do nosso tempo" | "…e da Misericórdia de Deus na vida e na história…" | Redação oficial já validada (`site.carisma`, 01/12/2026) |
+| Faixas etárias | Mirim 11–13, FAC 14–17, Juvenil 18–24, Sênior 24+ | Mirim 10–12, FAC 13–16, Juvenil 17–23, Sênior 24+ | Não publicadas |
+| Comunidades que ajudaram nos acampamentos | Comunidade Restauração e Astromar Braga | Comunidades Mariana Braga (Presidente Prudente) e Restauração (Assis) | Comunidade Restauração, de Assis (comum aos dois) |
+| Missa de 14/02/2012 | "Pela construção da Casa Terapêutica" | "Pela inauguração" | "Celebrou a Comunidade Terapêutica" |
+
+Outros pontos a confirmar:
+- **Centro da Saúde São Pio de Pietrelcina × Casa da Saúde São Padre Pio**: os documentos falam do Centro em construção (comissão em 2022); o site já mostra a "Casa da Saúde São Padre Pio" inaugurada em abril de 2026 (vídeo oficial). A história não liga os dois nem diz que o Centro foi concluído; confirmar se são a mesma obra.
+- **Ano de início**: a home ainda diz que a comunidade "começou suas atividades em 2005" (fonte: Diocese), mas os documentos internos começam a história em 1998. A home não foi alterada neste pedido.
+- **Associação**: a Diocese indicava fev/2007; os documentos internos dizem 2008. A linha do tempo de `/comunidade` passou a usar 2008.
+- Nomes publicados a partir do PDF: João Paulo Lopes, Giane, Irmã Zélia, Padre Odeir, Padre Hércules (Marília), Tuffi, Padre Eri, Padre João Paulo Noli, Rodrigo Ferreira, Astromar, Padre Sérgio e Dom Juventino Kestering. Confirmar grafia e autorização.
+- Fotos da página: do acervo real (2022–2024), com legenda dizendo o evento e o ano; não ilustram o ano do marco. Não há fotos históricas de 1998–2012 no acervo migrado.
 
 ## Decisões de privacidade
 - **28/11/2026 — todas as galerias públicas**, por decisão do usuário: as 16 galerias antes restritas (Mirim, Juvenil, FAC e Teatro Vivo, 2.256 fotos) aparecem como as demais e entram no sitemap. Confirmar com a coordenação o direito de imagem; o canal de remoção está em `/privacidade`.
