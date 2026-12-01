@@ -5,7 +5,7 @@
 | Conteúdo no site | Onde está no código | Fonte | Status |
 |---|---|---|---|
 | Nome, lema "Sua família, nossa missão!" | `content/site.ts` | Site oficial (meta), Instagram | Confirmado |
-| Carisma ("…na vida das pessoas.") | `site.carisma` | Homepage do site oficial | Confirmado; o Facebook usa redação mais longa → **validar texto do Estatuto** |
+| Carisma ("Ser Sinal da Infinita Bondade e da Infinita Misericórdia na vida das pessoas.") | `site.carisma` | Redação oficial informada pela comunidade (01/12/2026) | Confirmado |
 | Comunidade de Aliança, Estatuto Canônico aprovado por Dom Juventino Kestering (2020), revisões pelo bispo e pela CNBB, membros vivem com famílias e profissões | `app/comunidade`, home | A Tribuna MT, 25/09/2020 | Fonte única de imprensa |
 | Início em 2005; associação em fev/2007; missão (evangelizar famílias por acampamentos, grupos, retiros; restaurar vidas pela CT); grupos semanais na sede; formação de adolescentes pelo FAC e Juvenil | `timeline`, comunidade, grupos | Diocese de Rondonópolis-Guiratinga (página publicada 23/07/2024) | Institucional |
 | Comunidade Terapêutica: homens 18+, dependência de álcool e drogas, atividades socioeducativas/culturais/esportivas, grupos pós-tratamento | `app/casa-terapeutica` | ALMT, Projeto de Resolução 166/2015 | Dados de 2015 (rotulados) |
