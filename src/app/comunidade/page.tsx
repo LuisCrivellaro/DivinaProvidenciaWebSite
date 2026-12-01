@@ -54,7 +54,8 @@ export default function Page() {
         <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
             <SectionTitle id="historia" lead="Nossa" accent="história." />
-            <Lede className="mt-6">Os marcos abaixo vêm de fontes públicas: o site da Diocese, reportagens da imprensa local e os canais oficiais da comunidade.</Lede>
+            <Lede className="mt-6">Alguns marcos de uma caminhada que começou nas casas, em 1998, e chegou a toda a família.</Lede>
+            <ButtonLink href="/comunidade/nossa-historia" className="mt-8">Conhecer a nossa história</ButtonLink>
           </div>
           <ol className="relative border-l border-gold/70 pl-8">
             {timeline.map((t) => (

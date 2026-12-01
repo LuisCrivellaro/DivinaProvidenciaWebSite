@@ -9,25 +9,37 @@ import { BrandIcon } from "./BrandIcon";
 import { WhatsAppChat } from "./WhatsAppChat";
 import { contacts, social, whatsappLink } from "@/content/site";
 
-const participe = [
+type NavItem = { href: string; label: string; hint?: string; exact?: boolean };
+
+const comunidade: NavItem[] = [
+  { href: "/comunidade", label: "Nossa comunidade", hint: "Quem somos, missão e carisma", exact: true },
+  { href: "/comunidade/nossa-historia", label: "Nossa história", hint: "De 1998 aos dias de hoje" },
+];
+
+const participe: NavItem[] = [
   { href: "/acampamentos", label: "Acampamentos", hint: "Mirim, Juvenil, FAC, Sênior e Casais" },
   { href: "/retiros", label: "Retiros e formação", hint: "Desperta, Homens de Fé, Mulheres" },
   { href: "/grupos-de-oracao", label: "Grupos de oração", hint: "Encontros semanais na sede" },
   { href: "/vida-de-oracao", label: "Vida de oração", hint: "Adoração perpétua e Cerco de Jericó" },
 ];
 
+/** Menus com submenu, na ordem do menu principal: Comunidade, Participe. */
+const dropdowns = [
+  { id: "comunidade", label: "Comunidade", items: comunidade },
+  { id: "participe", label: "Participe", items: participe },
+] as const;
+
 const primary = [
-  { href: "/comunidade", label: "Comunidade" },
   { href: "/agenda", label: "Agenda" },
   { href: "/obras-e-projetos", label: "Obras" },
   { href: "/galeria", label: "Galeria" },
   { href: "/contato", label: "Contato" },
 ];
 
-const mobileLinks = [
-  { href: "/comunidade", label: "Nossa comunidade" },
-  { href: "/agenda", label: "Agenda" },
+const mobileLinks: NavItem[] = [
+  ...comunidade.map(({ href, label, exact }) => ({ href, label, exact })),
   ...participe.map(({ href, label }) => ({ href, label })),
+  { href: "/agenda", label: "Agenda" },
   { href: "/obras-e-projetos", label: "Obras e projetos" },
   { href: "/casa-terapeutica", label: "Casa Terapêutica" },
   { href: "/galeria", label: "Galeria" },
@@ -40,9 +52,10 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dropOpen, setDropOpen] = useState(false);
+  // Qual submenu está aberto ("comunidade" | "participe"), ou nenhum
+  const [dropOpen, setDropOpen] = useState<string | null>(null);
   const dropId = useId();
-  const dropRef = useRef<HTMLLIElement>(null);
+  const dropRef = useRef<HTMLUListElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -58,15 +71,15 @@ export function Header() {
   if (pathname !== prevPath) {
     setPrevPath(pathname);
     setMenuOpen(false);
-    setDropOpen(false);
+    setDropOpen(null);
   }
 
-  // Dropdown: fecha com Esc e clique fora
+  // Dropdown: fecha com Esc e clique fora do menu principal
   useEffect(() => {
     if (!dropOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDropOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDropOpen(null);
     const onClick = (e: MouseEvent) => {
-      if (dropRef.current && !dropRef.current.contains(e.target as Node)) setDropOpen(false);
+      if (dropRef.current && !dropRef.current.contains(e.target as Node)) setDropOpen(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onClick);
@@ -110,8 +123,7 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
-  const participeActive = participe.some((p) => isActive(p.href));
+  const isActive = (href: string, exact?: boolean) => pathname === href || (!exact && pathname.startsWith(href + "/"));
   const evangelizacao = contacts.find((c) => c.id === "evangelizacao")!;
 
   return (
@@ -126,40 +138,47 @@ export function Header() {
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex items-center gap-1 text-[0.95rem] font-medium">
-            <li ref={dropRef} className="relative">
-              <button
-                type="button"
-                aria-expanded={dropOpen}
-                aria-controls={dropId}
-                onClick={() => setDropOpen((v) => !v)}
-                data-active={participeActive || dropOpen}
-                className="nav-link flex min-h-11 items-center gap-1 rounded-full px-4 transition-colors duration-300 hover:bg-gold/10"
-              >
-                Participe
-                <ChevronDown size={16} aria-hidden="true" className={`transition-transform duration-300 ${dropOpen ? "rotate-180" : ""}`} />
-              </button>
-              <div
-                id={dropId}
-                hidden={!dropOpen}
-                className="dropdown-panel absolute left-0 top-[calc(100%+10px)] w-[22rem] rounded-[var(--radius-lg)] border border-ink/10 bg-paper p-2 text-ink shadow-[0_28px_56px_-28px_rgb(84_62_24/0.45)]"
-              >
-                <ul>
-                  {participe.map((p, i) => (
-                    <li key={p.href} style={{ ["--i" as string]: i }}>
-                      <Link
-                        href={p.href}
-                        className="group/item block rounded-[var(--radius-md)] px-4 py-3 transition-colors duration-300 hover:bg-gold/10"
-                        aria-current={isActive(p.href) ? "page" : undefined}
-                      >
-                        <span className="block font-display text-[1.2rem] leading-tight transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/item:translate-x-1">{p.label}</span>
-                        <span className="mt-0.5 block text-sm font-normal text-ink-soft">{p.hint}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
+          <ul ref={dropRef} className="flex items-center gap-1 text-[0.95rem] font-medium">
+            {dropdowns.map((menu) => {
+              const open = dropOpen === menu.id;
+              const panelId = `${dropId}-${menu.id}`;
+              const active = menu.items.some((p) => isActive(p.href, p.exact));
+              return (
+                <li key={menu.id} className="relative">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => setDropOpen((v) => (v === menu.id ? null : menu.id))}
+                    data-active={active || open}
+                    className="nav-link flex min-h-11 items-center gap-1 rounded-full px-4 transition-colors duration-300 hover:bg-gold/10"
+                  >
+                    {menu.label}
+                    <ChevronDown size={16} aria-hidden="true" className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+                  </button>
+                  <div
+                    id={panelId}
+                    hidden={!open}
+                    className="dropdown-panel absolute left-0 top-[calc(100%+10px)] w-[22rem] rounded-[var(--radius-lg)] border border-ink/10 bg-paper p-2 text-ink shadow-[0_28px_56px_-28px_rgb(84_62_24/0.45)]"
+                  >
+                    <ul>
+                      {menu.items.map((p, i) => (
+                        <li key={p.href} style={{ ["--i" as string]: i }}>
+                          <Link
+                            href={p.href}
+                            className="group/item block rounded-[var(--radius-md)] px-4 py-3 transition-colors duration-300 hover:bg-gold/10"
+                            aria-current={isActive(p.href, p.exact) ? "page" : undefined}
+                          >
+                            <span className="block font-display text-[1.2rem] leading-tight transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/item:translate-x-1">{p.label}</span>
+                            <span className="mt-0.5 block text-sm font-normal text-ink-soft">{p.hint}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              );
+            })}
             {primary.map((item) => (
               <li key={item.href}>
                 <Link
@@ -228,11 +247,11 @@ export function Header() {
               <li key={l.href} className="fade-up" style={{ ["--d" as string]: `${i * 35}ms` }}>
                 <Link
                   href={l.href}
-                  aria-current={isActive(l.href) ? "page" : undefined}
+                  aria-current={isActive(l.href, l.exact) ? "page" : undefined}
                   className="flex min-h-14 items-center justify-between font-display text-[1.6rem] leading-none"
                 >
                   {l.label}
-                  {isActive(l.href) && <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true" />}
+                  {isActive(l.href, l.exact) &&<span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true" />}
                 </Link>
               </li>
             ))}

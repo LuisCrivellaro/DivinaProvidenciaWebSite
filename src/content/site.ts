@@ -81,12 +81,17 @@ export function formatPhone(digits: string) {
   return digits;
 }
 
-/** Linha do tempo — somente marcos com fonte (ver docs/CONTENT_SOURCES.md). */
+/**
+ * Linha do tempo resumida de /comunidade — somente marcos com fonte (ver docs/CONTENT_SOURCES.md).
+ * 1998–2020: documentos internos da comunidade (história e roteiro do vídeo institucional, recebidos em 01/12/2026).
+ * A narrativa completa está em /comunidade/nossa-historia (src/content/historia.ts).
+ */
 export const timeline = [
-  { year: "2005", title: "Início das atividades", text: "A Diocese de Rondonópolis-Guiratinga registra 2005 como o ano em que a comunidade começou suas atividades." },
-  { year: "2007", title: "Associação Divina Providência", text: "Em fevereiro, a comunidade passa a existir também como associação civil." },
-  { year: "2012", title: "Comunidade Terapêutica", text: "Por volta de 2012 é inaugurada a casa de acolhimento para homens em recuperação da dependência química, erguida com doações e eventos beneficentes." },
-  { year: "2020", title: "Comunidade de Aliança", text: "O bispo diocesano aprova o Estatuto Canônico. A Divina Providência passa a ser reconhecida pela Igreja como Comunidade de Aliança." },
+  { year: "1998", title: "O início", text: "Jovens famílias e pessoas ainda solteiras começam a se reunir nas casas para louvar a Deus. O grupo cresce e segue para a Capela Nossa Senhora Aparecida, na Vila Birigui." },
+  { year: "2005", title: "O primeiro acampamento", text: "Depois de dois anos de espera, em obediência à Igreja, acontece o primeiro Acampamento Sênior de Rondonópolis." },
+  { year: "2008", title: "Comunidade e Associação", text: "O grupo assume um compromisso maior com Deus e com a Igreja, e nasce a Associação Divina Providência para cuidar da parte administrativa e financeira." },
+  { year: "2012", title: "Comunidade Terapêutica", text: "Em 14 de fevereiro, missa de ação de graças pela Comunidade Terapêutica, erguida com doações, a Festa das Nações e outras ações beneficentes." },
+  { year: "2020", title: "Estatuto Canônico", text: "Em setembro, Dom Juventino Kestering aprova o Estatuto Canônico, e a Divina Providência é reconhecida pela Igreja como Comunidade de Aliança." },
   { year: "2025", title: "Adoração Perpétua", text: "Começa a adoração perpétua ao Santíssimo Sacramento, que completou um ano em 2026." },
   { year: "2026", title: "Casa da Saúde São Padre Pio", text: "A comunidade inaugura a Casa da Saúde São Padre Pio, em Rondonópolis." },
 ] as const;
@@ -114,6 +119,11 @@ export const photos = {
   cincoLinguagens: { src: "2026/04/5-linguagens-2026-65.jpg", alt: "Casais em oração durante o Curso 5 Linguagens do Amor 2026" },
   divinaBrasa: { src: "2026/04/divina-brasa-rondonopolis-52-1.jpg", alt: "Equipe reunida no Festival Divina Brasa 2026" },
   seniorRoda: { src: "2026/07/DLS0741.jpg", alt: "Acampantes do 25º Acampamento Sênior em roda, de mãos dadas" },
+  // Página Nossa história: fotos reais do acervo, sempre com o ano e o evento em que foram feitas (não ilustram o ano do marco).
+  historiaCerco2022: { src: "2022/08/cerco-jerico-da-comunidade-divina-providencia-264.jpg", alt: "Multidão de mãos dadas e erguidas em oração ao ar livre, diante de um crucifixo, no Cerco de Jericó de 2022" },
+  historiaSenior2022: { src: "2022/08/DLS4447.jpg", alt: "Participantes de camiseta azul cantam de braços erguidos na chegada do 21º Acampamento Sênior, em 2022" },
+  historiaFestaNacoes2022: { src: "2022/07/Festa-Nacoes-0059.jpg", alt: "Letreiro iluminado da Festa das Nações no arco de entrada da festa, à noite, em 2022" },
+  historiaDivinaJovem2024: { src: "2024/05/divina-jovem-00041.jpg", alt: "Cantores no palco diante de uma multidão de jovens, à noite, no Divina Jovem 2024" },
 } as const;
 
 export type PhotoKey = keyof typeof photos;

@@ -8,7 +8,7 @@ const groups = [
     title: "A comunidade",
     links: [
       { href: "/comunidade", label: "Quem somos" },
-      { href: "/comunidade#historia", label: "Nossa história" },
+      { href: "/comunidade/nossa-historia", label: "Nossa história" },
       { href: "/comunidade#carisma", label: "Carisma" },
       { href: "/obras-e-projetos", label: "Obras e projetos" },
       { href: "/casa-terapeutica", label: "Casa Terapêutica" },
