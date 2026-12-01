@@ -7,7 +7,7 @@ import { inscricoes } from "@/content/inscricoes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
-  const pages = ["", "/comunidade", "/agenda", "/acampamentos", "/retiros", "/grupos-de-oracao", "/vida-de-oracao", "/obras-e-projetos", "/casa-terapeutica", "/galeria", "/videos", "/loja", "/minhas-inscricoes", "/festival-divina-brasa", "/contato", "/privacidade"];
+  const pages = ["", "/comunidade", "/comunidade/nossa-historia", "/agenda", "/acampamentos", "/retiros", "/grupos-de-oracao", "/vida-de-oracao", "/obras-e-projetos", "/casa-terapeutica", "/galeria", "/videos", "/loja", "/minhas-inscricoes", "/festival-divina-brasa", "/contato", "/privacidade"];
   return [
     ...pages.map((p) => ({ url: `${base}${p}` })),
     ...camps.map((c) => ({ url: `${base}/acampamentos/${c.slug}` })),

@@ -1,6 +1,14 @@
 # AI_HANDOFF — novo site da Comunidade Divina Providência
 
-> Leia primeiro. Atualizado em 29/11/2026. Fila de tarefas: `docs/FILA_DE_TAREFAS.md`. Migração de domínio e independência do site antigo: `docs/MIGRACAO_DOMINIO.md`. Pesquisa da fase 1: `docs/analise-divina-providencia/`.
+> Leia primeiro. Atualizado em 01/12/2026 (§0) e 29/11/2026. Fila de tarefas: `docs/FILA_DE_TAREFAS.md`. Migração de domínio e independência do site antigo: `docs/MIGRACAO_DOMINIO.md`. Pesquisa da fase 1: `docs/analise-divina-providencia/`.
+
+## 0. Atualização de 01/12/2026
+- **Carisma oficial** informado pela comunidade: "Ser Sinal da Infinita Bondade e da Infinita Misericórdia na vida das pessoas." (`site.carisma`).
+- **Menu reordenado** (desktop e mobile): Comunidade ▾ · Participe ▾ · Agenda · Obras · Galeria · Contato. "Comunidade" virou submenu com **Nossa comunidade** e **Nossa história**. Em `Header.tsx`, os submenus saem da lista `dropdowns`; itens com `exact: true` só ficam ativos na própria rota.
+- **Nova página `/comunidade/nossa-historia`**, com a narrativa de 1998 a 2024, a origem do nome, o carisma e o significado do logotipo. O conteúdo fica em `src/content/historia.ts`, tirado de dois documentos internos da comunidade, que **não estão no repositório**. A seção `#historia` de `/comunidade` continua lá, com a linha do tempo corrigida (1998/2005/2008/2012/2020/2025/2026) e um botão para a página. O rodapé aponta para a nova página.
+- As divergências entre os documentos e o que falta validar estão em `docs/CONTENT_SOURCES.md` ("Nossa história — pontos para validação institucional").
+- **Branches juntadas (01/12/2026):** o PR #4 levou esse trabalho para a `main`, e a `main` foi mesclada na `feat/deploy-vps` (PR #3). Conflitos resolvidos assim: carisma de 01/12/2026; login (`/login`, `wpAccount`, `socialLogin`) mantido; linha do tempo de `/comunidade` pelos documentos internos, com o marco de 2020 pelo Estatuto (23/09/2020, associação privada de fiéis); fotos dos dois lados.
+- Verificado: ESLint, build de produção, todas as rotas do sitemap e os links internos com status 200, menus desktop e mobile no navegador. O `test-independencia.mjs` não rodou porque falta o Chromium do Playwright nesta máquina.
 
 ## 1. Estado atual
 - **O site é independente do WordPress/WooCommerce antigo.** Teste com o domínio antigo bloqueado (`scripts/test-independencia.mjs`): 111 páginas × desktop e celular, 0 requisições ao site antigo, 0 problemas. Build de produção, TypeScript e ESLint limpos.
@@ -39,7 +47,7 @@ npm run dev
 Ver `docs/DESIGN_SYSTEM.md`. **"Ouro vivo" (28/11/2026):** dourado principal `#D9A441` (próximo do ouro da logo), superfícies douradas com brilho (`--gold-sheen`), texto café sobre o dourado; `.keep-dark` devolve o café onde ele sombreia fotos. Logo do rodapé em versão âmbar (`public/brand/logo-rodape-ambar.png`). Sistema de movimento: `RevealObserver`, `Decor.tsx`, `Motion.tsx`.
 
 ## 5. Páginas
-Início · Comunidade · Agenda (+26 eventos) · Acampamentos (+5) · Retiros (+4) · Grupos de oração · Vida de oração · Obras e projetos · Casa Terapêutica · Galeria (+58) · Vídeos · **Loja e inscrições** · **Inscrições** (`/inscricoes/[slug]`, 2) · **Minhas inscrições** · **Festival Divina Brasa** · Contato · Privacidade · 404 · sitemap/robots/opengraph-image. Mapa em `docs/SITEMAP.md`.
+Início · Comunidade · **Nossa história** (`/comunidade/nossa-historia`) · Agenda (+26 eventos) · Acampamentos (+5) · Retiros (+4) · Grupos de oração · Vida de oração · Obras e projetos · Casa Terapêutica · Galeria (+58) · Vídeos · **Loja e inscrições** · **Inscrições** (`/inscricoes/[slug]`, 2) · **Minhas inscrições** · **Festival Divina Brasa** · Contato · Privacidade · 404 · sitemap/robots/opengraph-image. Mapa em `docs/SITEMAP.md`.
 
 ## 6. Funcionalidades
 Menus desktop/mobile · agenda com próximos/passados · contagem regressiva e linha do tempo dos próximos encontros · **inscrição com ficha validada (CPF, celular, consentimento) enviada pelo WhatsApp da secretaria** · acompanhamento de inscrição pelo WhatsApp · galeria com filtros, paginação e lightbox (`?foto=N`) · tira de fotos com visualizador · vídeos sob demanda · contato via WhatsApp por setor · mapa · SEO, JSON-LD, Open Graph · redirecionamentos 301 de todas as URLs antigas.

@@ -1,10 +1,11 @@
 # Mapa do novo site
 
-> Atualizado em 28/11/2026: 111 páginas no `sitemap.xml` (todas as galerias são públicas).
+> Atualizado em 01/12/2026: 112 páginas no `sitemap.xml` (todas as galerias são públicas).
 
 ```
 /                              Início
-/comunidade                    Quem somos · missão · Comunidade de Aliança · carisma · história (#historia) · espiritualidade · organização
+/comunidade                    Quem somos · missão · Comunidade de Aliança · carisma · história resumida (#historia) · espiritualidade · organização
+/comunidade/nossa-historia     Nossa história: 1998 → 2024 em capítulos (#inicio, #o-nome, #acampamentos, #obras, #reconhecimento, #missao)
 /agenda                        Calendário mês a mês (#calendario) · grandes eventos (#grandes-eventos, #cerco-de-jerico, #divina-jovem, #festa-das-nacoes, #divina-brasa) · eventos anteriores
 /agenda/[slug]                 26 eventos (Retiro Desperta 2026 + calendário oficial 2027), com JSON-LD Event
 /acampamentos                  Listagem
@@ -27,8 +28,8 @@
 /sitemap.xml  /robots.txt  /icon.png  /apple-icon.png
 ```
 
-**Menu principal (desktop):** Participe ▾ (Acampamentos, Retiros e formação, Grupos de oração, Vida de oração) · Comunidade · Agenda · Obras · Galeria · Contato · ícones Loja e Minhas inscrições (→ `/minhas-inscricoes`) · botão "Fale conosco" (WhatsApp da Evangelização).
-**Menu mobile:** tela cheia com 12 itens + WhatsApp + Minha conta + redes.
+**Menu principal (desktop, ordem definida em 01/12/2026):** Comunidade ▾ (Nossa comunidade, Nossa história) · Participe ▾ (Acampamentos, Retiros e formação, Grupos de oração, Vida de oração) · Agenda · Obras · Galeria · Contato · ícones Loja e Minha conta (→ `/login`) · botão "Fale conosco" (WhatsApp da Evangelização).
+**Menu mobile:** tela cheia com 13 itens na mesma ordem (Nossa comunidade, Nossa história, os 4 de Participe, Agenda, Obras e projetos, Casa Terapêutica, Galeria, Vídeos, Loja e inscrições, Contato) + WhatsApp + Minha conta (`/login`) + Minhas inscrições + redes.
 **Rodapé:** A comunidade · Participe · Acervo e serviços · Fale com a gente · endereço · redes.
 
 ## Redirecionamentos
