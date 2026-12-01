@@ -30,7 +30,6 @@ export const redirects: Redirect[] = [
   r("/carrinho", "/loja"),
   r("/finalizar-compra/:path*", "/loja"),
   r("/minha-conta/:path*", "/minhas-inscricoes"),
-  r("/login", "/minhas-inscricoes"),
   r("/wp-login.php", "/minhas-inscricoes"),
 
   // Categorias e autor do blog

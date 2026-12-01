@@ -5,10 +5,11 @@
 | Conteúdo no site | Onde está no código | Fonte | Status |
 |---|---|---|---|
 | Nome, lema "Sua família, nossa missão!" | `content/site.ts` | Site oficial (meta), Instagram | Confirmado |
-| Carisma ("Ser Sinal da Infinita Bondade e da Infinita Misericórdia na vida das pessoas.") | `site.carisma` | Redação oficial informada pela comunidade (01/12/2026) | Confirmado |
-| Comunidade de Aliança, Estatuto Canônico aprovado por Dom Juventino Kestering (2020), revisões pelo bispo e pela CNBB, membros vivem com famílias e profissões | `app/comunidade`, home | A Tribuna MT, 25/09/2020 | Fonte única de imprensa |
+| Carisma ("Ser Sinal da Infinita Bondade e da Infinita Misericórdia na vida das pessoas.") | `site.carisma` | Redação oficial informada pela comunidade (01/12/2026); substitui a escolhida em 28/11/2026 | Confirmado. O Estatuto (art. 3º) usa outra redação: "Ser um sinal da infinita bondade e misericórdia de Deus na vida e na história dos homens do nosso tempo" |
+| Fundação de fato em jan/1998, associação de direito em jan/2008, associação privada de fiéis leigos (cân. 298 ss.), mística (instruir, aconselhar, consolar e confortar as famílias), finalidades, membros comprometidos e participantes, ingresso aos 21 anos com formação inicial de 12 encontros em 1 ano, Conselho Administrativo (2 anos), diretor espiritual indicado pelo bispo (3 anos, renovável uma vez), núcleos, diretoria, Conselho Fiscal, cargos não remunerados, aprovação por D. Juventino Kestering em 23/09/2020 | `app/comunidade`, `timeline` | **Estatuto Canônico** (PDF enviado pelo usuário em 28/11/2026) | Confirmado. Aplicado também na home, no rodapé e na descrição do site (28/11/2026) |
+| Revisões do estatuto pelo bispo e pela CNBB; missas do Compromisso e de "seis anos de aliança" | `app/comunidade` | A Tribuna MT, 25/09/2020; YouTube oficial | Imprensa / canal oficial |
 | Nossa história (1998–2024): reuniões nas casas e na Capela N. Sra. Aparecida (Vila Birigui), Irmã Zélia e Iepê (2003), origem do nome e do sítio, 1º Acampamento Sênior (2005), formação da comunidade e Associação (2008), Comunidade Terapêutica (2010–2012), Divina Saúde (2013), Ler é Crescer (2014–2015), carisma (04/08/2018), chácara, Estatuto Canônico e Leilão Virtual (2020), comissão do Centro da Saúde (15/02/2022), 1º Divina Jovem (19–20/04/2024), significado do nome e do logotipo | `content/historia.ts`, `app/comunidade/nossa-historia`, `timeline` | Documentos internos da comunidade recebidos em 01/12/2026: "História Comunidade Divina Providência" (PDF, principal) e "Roteiro Vídeo Divina Providência" (DOCX, complementar). **Não publicados no site** | Confirmado pelos documentos; divergências abaixo |
-| Início em 2005 (Diocese); missão (evangelizar famílias por acampamentos, grupos, retiros; restaurar vidas pela CT); grupos semanais na sede; formação de adolescentes pelo FAC e Juvenil | `timeline`, comunidade, grupos | Diocese de Rondonópolis-Guiratinga (página publicada 23/07/2024) | Institucional |
+| Início em 2005 (Diocese); missão (evangelizar famílias por acampamentos, grupos, retiros; restaurar vidas pela CT); grupos semanais na sede; formação de adolescentes pelo FAC e Juvenil | comunidade, grupos | Diocese de Rondonópolis-Guiratinga (página publicada 23/07/2024) | Institucional. A data de 2005 coincide com o 1º Acampamento Sênior; a fundação é de 1998 (Estatuto e documentos internos) |
 | Comunidade Terapêutica: homens 18+, dependência de álcool e drogas, atividades socioeducativas/culturais/esportivas, grupos pós-tratamento | `app/casa-terapeutica` | ALMT, Projeto de Resolução 166/2015 | Dados de 2015 (rotulados) |
 | CT: 30 vagas masculinas | idem | A Tribuna MT, 2020 | Dados de 2020 (rotulado) |
 | CT construída com doações (inclusive terreno) e eventos; inaugurada "há três anos e meio" em nov/2015 (≈2012); citação "Apesar do sucesso dos acampamentos, sentíamos que Deus nos cobrava mais coisas." | home, CT, timeline | A Tribuna MT, 29/11/2015 | "≈2012" é **dedução**; o texto diz "por volta de 2012" |
@@ -29,7 +30,7 @@
 | Contatos (WhatsApp das secretarias, fixo, e-mails), endereço | `content/site.ts` | Site oficial, Facebook, Diocese | Endereço "Rua Padre Anchieta" (Diocese) × "Rua Anchieta" (Facebook) → **validar** |
 | Vídeos | `content/videos.ts` | Feed RSS do canal oficial (26/11/2026) | Confirmado |
 | Fotos (17 escolhidas a dedo + 58 galerias) | `photos` em `site.ts`, `content/galleries.json` | Acervo do WordPress oficial (servidas do próprio domínio) | **Autorização de uso e autoria a confirmar** |
-| Produtos/preços da loja | gerado em tempo real | Store API pública do WooCommerce | Ao vivo (cache de 1 h) |
+| Inscrições e valores da loja | `content/inscricoes.ts` | Produtos do WooCommerce, copiados em 28/11/2026 (a Store API foi desligada do site) | Estático: atualizar à mão quando houver nova inscrição |
 
 ## Nossa história — pontos para validação institucional (01/12/2026)
 Onde os dois documentos divergem, o site usa só o que é comum aos dois ou não depende do detalhe:
@@ -45,8 +46,7 @@ Onde os dois documentos divergem, o site usa só o que é comum aos dois ou não
 
 Outros pontos a confirmar:
 - **Centro da Saúde São Pio de Pietrelcina × Casa da Saúde São Padre Pio**: os documentos falam do Centro em construção (comissão em 2022); o site já mostra a "Casa da Saúde São Padre Pio" inaugurada em abril de 2026 (vídeo oficial). A história não liga os dois nem diz que o Centro foi concluído; confirmar se são a mesma obra.
-- **Ano de início**: a home ainda diz que a comunidade "começou suas atividades em 2005" (fonte: Diocese), mas os documentos internos começam a história em 1998. A home não foi alterada neste pedido.
-- **Associação**: a Diocese indicava fev/2007; os documentos internos dizem 2008. A linha do tempo de `/comunidade` passou a usar 2008.
+- **Ano de início e Associação**: resolvidos. O Estatuto e os documentos internos concordam: fundação em 1998 e Associação em 2008. A home, o rodapé e a linha do tempo seguem essas datas, e a fev/2007 que a Diocese indicava não aparece mais no site. O mês do registro da Associação diverge: janeiro no Estatuto e no PDF, setembro no roteiro.
 - Nomes publicados a partir do PDF: João Paulo Lopes, Giane, Irmã Zélia, Padre Odeir, Padre Hércules (Marília), Tuffi, Padre Eri, Padre João Paulo Noli, Rodrigo Ferreira, Astromar, Padre Sérgio e Dom Juventino Kestering. Confirmar grafia e autorização.
 - Fotos da página: do acervo real (2022–2024), com legenda dizendo o evento e o ano; não ilustram o ano do marco. Não há fotos históricas de 1998–2012 no acervo migrado.
 

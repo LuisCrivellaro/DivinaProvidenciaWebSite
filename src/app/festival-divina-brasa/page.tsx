@@ -97,9 +97,12 @@ export default async function Page() {
             <h3 className="mt-10 flex items-center gap-2 font-display text-[1.6rem]"><Ticket size={22} className="text-gold-deep" aria-hidden="true" /> Ingressos</h3>
             <ul className="mt-4 grid grid-cols-3 gap-3">
               {ed.lots.map((l) => (
-                <li key={l.label} className="rounded-[var(--radius-md)] border border-ink/12 bg-paper px-4 py-3 text-center">
+                <li key={l.label} className="rounded-[var(--radius-md)] border border-ink/12 bg-paper px-2 py-3 text-center sm:px-4">
                   <span className="block text-sm text-ink-soft">{l.label}</span>
-                  <span className="block font-display text-[1.5rem] tabular">{currency.format(l.price)}</span>
+                  {/* Valor redondo sem centavos ("R$ 150") e fonte que encolhe no celular: os três lotes cabem lado a lado até em 320 px */}
+                  <span className="block whitespace-nowrap font-display text-[clamp(1.2rem,0.9rem+1.6vw,1.5rem)] tabular">
+                    {Number.isInteger(l.price) ? `R$ ${l.price}` : currency.format(l.price)}
+                  </span>
                 </li>
               ))}
             </ul>

@@ -27,20 +27,27 @@ export default async function Home() {
     .map((s) => galleries.find((g) => g.slug === s)!)
     .filter(Boolean);
   const totalPhotos = galleries.reduce((n, g) => n + g.images.length, 0);
-  const yearsOfMission = Number(now.slice(0, 4)) - 2005;
+  // Fundação de fato em janeiro de 1998 (Estatuto Canônico, art. 1º)
+  const yearsOfMission = Number(now.slice(0, 4)) - 1998;
   const stripCovers = galleries.filter((g) => !highlightGalleries.includes(g)).slice(0, 10);
 
   return (
     <>
       {/* HERO ------------------------------------------------------------ */}
       <section aria-labelledby="hero-title" className="hero-drift keep-dark on-night relative isolate flex min-h-[100svh] items-end overflow-hidden bg-night text-on-night">
-        <div className="ken-burns absolute inset-0 -z-10">
-          <Image src={uploadUrl(photos.hero.src)} alt={photos.hero.alt} fill preload loading="eager" sizes="100vw" quality={85} className="object-cover object-[50%_35%]" />
+        {/* Ken Burns ancorado no palco, entre os estandartes */}
+        <div className="ken-burns-soft absolute inset-0 -z-10" style={{ transformOrigin: "50% 45%" }}>
+          {/* Foto 3:2. O sizes considera a altura (160vh ≈ 1,5 × zoom) porque em telas altas ela fica mais larga que a tela. */}
+          <Image src={uploadUrl(photos.heroHome.src)} alt={photos.heroHome.alt} fill preload loading="eager" sizes="max(100vw, 160vh)" quality={90} className="object-cover object-[50%_35%]" />
         </div>
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(31_26_22/0.35)_0%,rgb(31_26_22/0.1)_30%,rgb(31_26_22/0.78)_72%,rgb(31_26_22/0.94)_100%)]" aria-hidden="true" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(31_26_22/0.6)_0%,rgb(31_26_22/0)_62%)]" aria-hidden="true" />
+        {/* Estandartes e palco abertos no alto; as camisetas brancas da frente escurecem onde está o texto
+            (contraste medido no pior trecho: título ≥ 5:1 no desktop e ≥ 5,5:1 no celular; parágrafo ≥ 7:1) */}
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(31_26_22/0.3)_0%,rgb(31_26_22/0.08)_30%,rgb(31_26_22/0.78)_72%,rgb(31_26_22/0.94)_100%)]" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(31_26_22/0.72)_0%,rgb(31_26_22/0.42)_40%,rgb(31_26_22/0)_66%)]" aria-hidden="true" />
+        {/* Celular e tablet: o texto cobre a largura toda. Esta faixa escurece só a área do título e do parágrafo. */}
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(31_26_22/0.05)_0%,rgb(31_26_22/0.5)_10%,rgb(31_26_22/0.5)_60%,rgb(31_26_22/0.15)_75%,rgb(31_26_22/0.15)_100%)] lg:hidden" aria-hidden="true" />
         {/* No celular o texto ocupa a largura toda: um véu extra garante a leitura sobre a foto */}
-        <div className="absolute inset-0 -z-10 bg-night/35 md:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-night/30 md:hidden" aria-hidden="true" />
         <Embers className="-z-10" />
         <div className="wrap grid gap-10 pb-12 pt-[calc(var(--header-h)+3rem)] md:pb-16 lg:grid-cols-[1.4fr_0.8fr] lg:items-end">
           <div>
@@ -48,7 +55,7 @@ export default async function Home() {
               <BlurTitle text="Sua família," accent="nossa missão." className="text-[clamp(3.1rem,1.6rem+6.4vw,7.2rem)] leading-[0.98] tracking-[-0.025em] text-on-night" />
             </div>
             <p className="fade-up mt-7 max-w-[46ch] text-[1.15rem] leading-relaxed text-on-night-soft" style={{ ["--d" as string]: "450ms" }}>
-              Somos a Comunidade Divina Providência, uma comunidade católica de aliança em Rondonópolis (MT). Evangelizamos famílias com acampamentos, retiros e grupos de oração, e acolhemos homens em recuperação na nossa Comunidade Terapêutica.
+              Somos a Comunidade Divina Providência, uma comunidade católica de fiéis leigos de Rondonópolis (MT), fundada em 1998. Evangelizamos famílias com acampamentos, retiros e grupos de oração, e acolhemos homens em recuperação na nossa Comunidade Terapêutica.
             </p>
             <div className="fade-up mt-9 flex flex-wrap gap-3" style={{ ["--d" as string]: "560ms" }}>
               <ButtonLink href="/comunidade" className="btn-pulse" data-magnetic="">Conheça a comunidade</ButtonLink>
@@ -98,7 +105,8 @@ export default async function Home() {
         <div className="wrap grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="relative">
             <div data-reveal="image">
-              <Photo photo="missaCompromisso" sizes="(min-width: 1024px) 40vw, 100vw" className="arch aspect-[4/5]" imgClassName="object-[78%_45%]" />
+              {/* Foto 3:2 recortada em arco 4:5: para cobrir a altura ela fica 1,875× mais larga que o arco, e o sizes precisa contar isso */}
+              <Photo photo="missaCompromisso" sizes="(min-width: 1024px) min(72vw, 1000px), 190vw" quality={90} className="arch aspect-[4/5]" imgClassName="object-[78%_45%]" />
             </div>
             <Image
               src="/brand/logo-simbolo.png"
@@ -110,10 +118,10 @@ export default async function Home() {
             />
           </div>
           <div className="lg:pt-10" data-reveal-stagger="">
-            <SectionTitle id="quem-somos" lead="Uma comunidade de aliança" accent="nascida na Igreja local." />
+            <SectionTitle id="quem-somos" lead="Uma comunidade de leigos" accent="nascida na Igreja local." />
             <div className="mt-8 space-y-5 text-[1.08rem] leading-relaxed text-ink-soft">
               <p>
-                A Divina Providência começou suas atividades em 2005, em Rondonópolis. Em 2020 o bispo da {site.diocese} aprovou o seu Estatuto Canônico, e a comunidade passou a ser reconhecida pela Igreja como Comunidade de Aliança.
+                A Divina Providência nasceu em janeiro de 1998 e foi registrada como associação em 2008. Em 2020 o bispo da {site.diocese} aprovou o seu Estatuto Canônico, e a comunidade passou a ser uma associação privada de fiéis da Igreja.
               </p>
               <p>
                 Os membros vivem com suas famílias e seguem em suas profissões. O que os une é o mesmo carisma e a mesma missão: evangelizar as famílias e restaurar vidas.
@@ -138,7 +146,7 @@ export default async function Home() {
         </div>
         <dl className="wrap mt-20 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-ink/12 pt-12 lg:grid-cols-4" data-reveal-stagger="">
           {[
-            { value: yearsOfMission, label: "anos de missão em Rondonópolis" },
+            { value: yearsOfMission, label: "anos de missão" },
             { value: 25, label: "edições do Acampamento Sênior" },
             { value: galleries.length, label: "galerias de fotos publicadas" },
             { value: totalPhotos, label: "fotos de encontros e celebrações" },
@@ -163,7 +171,7 @@ export default async function Home() {
 
           <div className="mt-14 grid gap-5 md:grid-cols-6 md:grid-rows-[auto_auto]" data-reveal-stagger="">
             <Link href="/acampamentos" className="group lift keep-dark relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-[var(--radius-lg)] p-7 text-on-night md:col-span-4 md:row-span-2 md:min-h-[38rem]">
-              <Photo photo="louvor" sizes="(min-width: 768px) 66vw, 100vw" className="zoom-frame !absolute inset-0 -z-10" />
+              <Photo photo="acampamentoLouvor" sizes="(min-width: 768px) 66vw, 100vw" className="zoom-frame !absolute inset-0 -z-10" />
               <span className="absolute inset-0 -z-10 bg-gradient-to-t from-night/90 via-night/35 to-transparent" aria-hidden="true" />
               <h3 className="font-display text-[clamp(2rem,1.5rem+2vw,3rem)] leading-none">Acampamentos</h3>
               <p className="mt-3 max-w-[40ch] text-on-night-soft">Mirim, Juvenil, FAC, Sênior e Casais. O Sênior já passou de 25 edições.</p>
@@ -187,14 +195,11 @@ export default async function Home() {
             </Link>
 
             <Link href="/grupos-de-oracao" className="group lift flex flex-col justify-between rounded-[var(--radius-lg)] border border-ink/10 bg-paper p-6 md:col-span-3">
-              <div>
-                <h3 className="font-display text-[1.9rem] leading-none">Grupos de oração</h3>
-                <p className="mt-2 text-ink-soft">Quatro grupos semanais, entre eles um infantil, um de adolescentes e um de jovens.</p>
-              </div>
-              <ul className="mt-7 grid grid-cols-2 items-center gap-x-6 gap-y-5" aria-label="Grupos">
+              <h3 className="font-display text-[1.9rem] leading-none">Grupos de oração</h3>
+              <ul className="mt-6 grid flex-1 grid-cols-2 content-center items-center gap-x-6 gap-y-6" aria-label="Grupos">
                 {prayerGroups.map((g) => (
                   <li key={g.slug} className="flex items-center justify-center">
-                    <Image src={g.logo} alt={g.fullName} width={g.logoW} height={g.logoH} className="h-16 w-full object-contain transition-transform duration-500 group-hover:scale-105 sm:h-20" />
+                    <Image src={g.logo} alt={g.fullName} width={g.logoW} height={g.logoH} className="h-20 w-full object-contain transition-transform duration-500 group-hover:scale-105 sm:h-24 lg:h-28" />
                   </li>
                 ))}
               </ul>
@@ -439,7 +444,7 @@ export default async function Home() {
               <Link href="/loja" className="group lift flex h-full flex-col rounded-[var(--radius-lg)] bg-night p-6 text-on-night">
                 <ArrowRight size={26} className="text-gold-night" aria-hidden="true" />
                 <h3 className="mt-6 font-display text-[1.5rem] leading-tight">Inscrições</h3>
-                <p className="mt-2 text-on-night-soft">Retiros e produtos com pagamento online.</p>
+                <p className="mt-2 text-on-night-soft">Retiros e encontros: preencha a ficha e envie pelo WhatsApp.</p>
               </Link>
             </li>
           </ul>

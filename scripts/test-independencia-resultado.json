@@ -1,11 +1,11 @@
 {
-  "base": "http://localhost:3003",
+  "base": "http://localhost:3002",
   "rotas": 111,
   "viewports": [
     "1440x900",
     "390x844"
   ],
-  "linksInternosVerificados": 111,
+  "linksInternosVerificados": 112,
   "requisicoesAoSiteAntigo": 0,
   "hostsExternos": {
     "maps.googleapis.com": 69,

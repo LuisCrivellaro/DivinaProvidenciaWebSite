@@ -28,8 +28,8 @@
 /sitemap.xml  /robots.txt  /icon.png  /apple-icon.png
 ```
 
-**Menu principal (desktop, ordem definida em 01/12/2026):** Comunidade ▾ (Nossa comunidade, Nossa história) · Participe ▾ (Acampamentos, Retiros e formação, Grupos de oração, Vida de oração) · Agenda · Obras · Galeria · Contato · ícones Loja e Minhas inscrições (→ `/minhas-inscricoes`) · botão "Fale conosco" (WhatsApp da Evangelização).
-**Menu mobile:** tela cheia com 13 itens na mesma ordem (Nossa comunidade, Nossa história, os 4 de Participe, Agenda, Obras e projetos, Casa Terapêutica, Galeria, Vídeos, Loja e inscrições, Contato) + WhatsApp + Minhas inscrições + redes.
+**Menu principal (desktop, ordem definida em 01/12/2026):** Comunidade ▾ (Nossa comunidade, Nossa história) · Participe ▾ (Acampamentos, Retiros e formação, Grupos de oração, Vida de oração) · Agenda · Obras · Galeria · Contato · ícones Loja e Minha conta (→ `/login`) · botão "Fale conosco" (WhatsApp da Evangelização).
+**Menu mobile:** tela cheia com 13 itens na mesma ordem (Nossa comunidade, Nossa história, os 4 de Participe, Agenda, Obras e projetos, Casa Terapêutica, Galeria, Vídeos, Loja e inscrições, Contato) + WhatsApp + Minha conta (`/login`) + Minhas inscrições + redes.
 **Rodapé:** A comunidade · Participe · Acervo e serviços · Fale com a gente · endereço · redes.
 
 ## Redirecionamentos

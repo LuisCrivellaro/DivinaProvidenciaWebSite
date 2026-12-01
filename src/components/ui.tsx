@@ -106,7 +106,7 @@ export function Photo({
   priority?: boolean;
   className?: string;
   imgClassName?: string;
-  quality?: 60 | 75 | 85;
+  quality?: 60 | 75 | 85 | 90;
   /** Revela a foto com uma cortina suave ao entrar na tela */
   reveal?: boolean;
 }) {

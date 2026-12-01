@@ -70,15 +70,16 @@ export default async function Page() {
           {bigEvents.map((b) => {
             const next = events.find((e) => e.slug === b.nextEventSlug);
             return (
-              <li key={b.slug} id={b.slug} className="scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[var(--radius-xl)] border border-ink/10 bg-paper">
+              <li key={b.slug} id={b.slug} className="flex scroll-mt-[calc(var(--header-h)+1rem)] flex-col overflow-hidden rounded-[var(--radius-xl)] border border-ink/10 bg-paper">
                 <Photo photo={b.photo} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[16/10]" />
-                <div className="p-7 md:p-9">
+                {/* Botões presos ao pé do cartão: ficam na mesma altura nos dois cartões da linha, seja qual for o tamanho do texto */}
+                <div className="flex flex-1 flex-col p-7 md:p-9">
                   <h3 className="font-display text-[2rem] leading-none">{b.name}</h3>
                   <p className="mt-2 font-display text-[1.2rem] italic text-gold-deep">{b.short}</p>
                   {b.text.map((t, i) => (
                     <p key={i} className="mt-4 text-ink-soft">{t}</p>
                   ))}
-                  <div className="mt-7 flex flex-wrap gap-3">
+                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
                     {next && <ButtonLink href={`/agenda/${next.slug}`} variant="ghost">Próxima edição</ButtonLink>}
                     {b.gallerySlugs[0] && <ButtonLink href={`/galeria/${b.gallerySlugs[0]}`} variant="ghost" icon={false}>Fotos</ButtonLink>}
                     {b.link && <ButtonLink href={b.link.href} variant="ghost">{b.link.label}</ButtonLink>}
